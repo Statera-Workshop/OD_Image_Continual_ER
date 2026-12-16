@@ -1,0 +1,11 @@
+{
+  "tag": "v1.0",
+  "assets": [
+    {
+      "file": "cl_b_er_model.pth",
+      "run": "cl_b_er",
+      "sha256": "92a3287de8ee3cb7abd6131460694908d6b5073c55f4d061b5bcc33ba95b0ef3",
+      "bytes": 57833574
+    }
+  ]
+}
