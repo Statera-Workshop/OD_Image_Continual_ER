@@ -8,7 +8,7 @@ Part of the Physical AI Spider Grid (PAI-SG) Phase 2 series of the Statera Worki
 
 | item | function (Taxonomy v0.8) | learning paradigm | evidence_level | S verdict (seed 777) | value |
 |---|---|---|---|---|---|
-| ExperienceReplay | M01 perception.detection | supervised (continual) | from_scratch | pass | 0.515 mean over 8 seeds (range 0.436 - 0.586) |
+| ExperienceReplay | M01 perception.detection | supervised (continual) | from_scratch | pass | 0.522 mean over 10 seeds (range 0.436 - 0.586) |
 
 ## Method
 
@@ -28,6 +28,8 @@ Paper: Rolnick et al., Experience Replay for Continual Learning, NeurIPS 2019 (a
 | cl_b_er_s782 | 782 | pass | mAP50_FL36_36cls | 0.530 | 2.465 -> 0.912 | 0.57 | map50_old=0.248, map50_new=0.638, forgetting=0.236, sec_per_epoch=101.100, peak_vram_gb=0.840 |
 | cl_b_er_s783 | 783 | pass | mAP50_FL36_36cls | 0.528 | 2.386 -> 0.971 | 0.57 | map50_old=0.274, map50_new=0.626, forgetting=0.084, sec_per_epoch=101.200, peak_vram_gb=0.840 |
 | cl_b_er_s784 | 784 | pass | mAP50_FL36_36cls | 0.563 | 2.368 -> 0.930 | 0.57 | map50_old=0.341, map50_new=0.649, forgetting=0.072, sec_per_epoch=100.600, peak_vram_gb=0.840 |
+| cl_b_er_s785 | 785 | pass | mAP50_FL36_36cls | 0.526 | 2.316 -> 0.932 | 0.58 | map50_old=0.236, map50_new=0.637, forgetting=0.152, sec_per_epoch=102.400, peak_vram_gb=0.840 |
+| cl_b_er_s786 | 786 | pass | mAP50_FL36_36cls | 0.576 | 2.358 -> 0.881 | 0.57 | map50_old=0.295, map50_new=0.684, forgetting=0.145, sec_per_epoch=102.100, peak_vram_gb=0.840 |
 
 Reference - stage A (Fashion 0-9):
 
@@ -41,6 +43,9 @@ Reference - stage A (Fashion 0-9):
 | cl_a_fashion_s782 | 782 | pass | mAP50_old10 | 0.483 | 35.902 -> 1.088 | 0.56 | map50_old=0.483, sec_per_epoch=100.700, peak_vram_gb=0.840 |
 | cl_a_fashion_s783 | 783 | pass | mAP50_old10 | 0.358 | 35.815 -> 1.126 | 0.56 | map50_old=0.358, sec_per_epoch=100.700, peak_vram_gb=0.840 |
 | cl_a_fashion_s784 | 784 | pass | mAP50_old10 | 0.413 | 43.076 -> 1.077 | 0.56 | map50_old=0.413, sec_per_epoch=100.200, peak_vram_gb=0.840 |
+| cl_a_fashion_s785 | 785 | pass | mAP50_old10 | 0.387 | 37.894 -> 1.078 | 0.57 | map50_old=0.387, sec_per_epoch=102.100, peak_vram_gb=0.840 |
+| cl_a_fashion_s786 | 786 | pass | mAP50_old10 | 0.440 | 38.362 -> 1.075 | 0.57 | map50_old=0.440, sec_per_epoch=101.800, peak_vram_gb=0.840 |
+| cl_a_fashion_s787 | 787 | pass | mAP50_old10 | 0.355 | 35.035 -> 1.128 | 0.57 | map50_old=0.355, sec_per_epoch=101.900, peak_vram_gb=0.840 |
 
 Reference - plain fine-tuning:
 
@@ -54,6 +59,8 @@ Reference - plain fine-tuning:
 | cl_b_ft_s782 | 782 | pass | mAP50_FL36_36cls | 0.460 | 2.446 -> 0.866 | 0.57 | map50_old=0.000, map50_new=0.637, forgetting=0.483, sec_per_epoch=101.200, peak_vram_gb=0.840 |
 | cl_b_ft_s783 | 783 | pass | mAP50_FL36_36cls | 0.445 | 2.374 -> 0.919 | 0.57 | map50_old=0.000, map50_new=0.616, forgetting=0.358, sec_per_epoch=100.700, peak_vram_gb=0.840 |
 | cl_b_ft_s784 | 784 | pass | mAP50_FL36_36cls | 0.464 | 2.356 -> 0.897 | 0.57 | map50_old=0.000, map50_new=0.642, forgetting=0.413, sec_per_epoch=100.700, peak_vram_gb=0.840 |
+| cl_b_ft_s785 | 785 | pass | mAP50_FL36_36cls | 0.446 | 2.300 -> 0.907 | 0.58 | map50_old=0.000, map50_new=0.617, forgetting=0.387, sec_per_epoch=102.400, peak_vram_gb=0.840 |
+| cl_b_ft_s786 | 786 | pass | mAP50_FL36_36cls | 0.415 | 2.352 -> 0.904 | 0.57 | map50_old=0.000, map50_new=0.575, forgetting=0.440, sec_per_epoch=101.900, peak_vram_gb=0.840 |
 
 S verdict rule: completed; training loss of the last 10 % of the steps <= 0.8 x the first 10 % (1.05 for a fine-tune that starts from a converged model, 0.95-1.0 for adaptation); value >= the job's minimum (stored in `results/<run>/result.json`). `loss.jsonl` holds every step.
 
